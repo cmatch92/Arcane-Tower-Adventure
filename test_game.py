@@ -80,7 +80,14 @@ class TestTextBasedGame(unittest.TestCase):
         self.assertIsNone(self.room_items['Dungeon'])
 
     def test_throne_room_stays_locked_without_key(self):
-        output = self.run_game(['GO SOUTH', 'GO EAST', 'STATUS', 'EXIT'])
+        output = self.run_game([
+            'GO SOUTH',
+            'IV',
+            'GO SOUTH',
+            'GO EAST',
+            'STATUS',
+            'EXIT'
+        ])
 
         self.assertIn('The heavy iron door to the Throne Room is locked!', output)
         self.assertIn('You need a Silver Key to unlock it.', output)
@@ -92,19 +99,31 @@ class TestTextBasedGame(unittest.TestCase):
             'GO NORTH',
             'GET ANCIENT SPELLBOOK',
             'GO EAST',
+            'towel',
+            'GO EAST',
             'GET MAGIC POTION',
             'GO WEST',
             'GO WEST',
+            'C and Y',
+            'GO WEST',
             'GET STAR CHART',
+            'GO SOUTH',
+            'car',
             'GO SOUTH',
             'GET ENCHANTED FLOWER',
             'GO EAST',
             'GO EAST',
+            'charcoal',
+            'GO EAST',
             'GET CRYSTAL SWORD',
+            'GO NORTH',
+            'keyboard',
             'GO NORTH',
             'GET MYSTIC AMULET',
             'GO SOUTH',
             'GO WEST',
+            'GO SOUTH',
+            'IV',
             'GO SOUTH',
             'GET SILVER KEY',
             'GO EAST'
@@ -115,7 +134,13 @@ class TestTextBasedGame(unittest.TestCase):
         self.assertNotIn('GAME OVER. You have been defeated.', output)
 
     def test_game_ends_in_defeat_without_all_artifacts(self):
-        output = self.run_game(['GO SOUTH', 'GET SILVER KEY', 'GO EAST'])
+        output = self.run_game([
+            'GO SOUTH',
+            'IV',
+            'GO SOUTH',
+            'GET SILVER KEY',
+            'GO EAST'
+        ])
 
         self.assertIn('You are missing 6 artifact(s)!', output)
         self.assertIn('GAME OVER. You have been defeated.', output)

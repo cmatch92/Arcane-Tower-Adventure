@@ -1,6 +1,12 @@
 # 🏰 The Arcane Tower Adventure
 
 <p align="center">
+  <a href="https://github.com/cmatch92/Arcane-Tower-Adventure/actions/workflows/tests.yml">
+    <img src="https://github.com/cmatch92/Arcane-Tower-Adventure/actions/workflows/tests.yml/badge.svg" alt="Tests">
+  </a>
+</p>
+
+<p align="center">
   <img src="assets/arcane-tower.svg" alt="An enchanted tower beneath a starry night sky" width="720">
 </p>
 
